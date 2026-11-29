@@ -59,9 +59,9 @@ describe('repository rules', () => {
   });
 });
 
-/*** Verify the current and predecessor Bun type ranges remain semver-compatible. */
+/*** Verify the exact canonical Bun types range remains compatible. */
 function assertCompatibleBunTypes(): void {
-  for (const typesRange of ['^1.4.2', '^1.4.5']) {
+  for (const typesRange of ['^1.4.5']) {
     const result = evaluateRepository(contextWithBunTypesRange(typesRange));
     expect(result.findings.map(({ ruleId }) => ruleId)).not.toContain(
       'package.dependencies.types-bun.policy',
@@ -69,9 +69,9 @@ function assertCompatibleBunTypes(): void {
   }
 }
 
-/*** Verify noncanonical, incompatible, obsolete, and non-caret ranges remain invalid. */
+/*** Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid. */
 function assertUnsupportedBunTypes(): void {
-  for (const typesRange of ['^1.4.02', '^1.4.1', '^1.5.0', '~1.4.5']) {
+  for (const typesRange of ['^1.4.02', '^1.4.1', '^1.4.2', '^1.5.0', '~1.4.5']) {
     const result = evaluateRepository(contextWithBunTypesRange(typesRange));
     expect(result.findings.map(({ ruleId }) => ruleId)).toContain(
       'package.dependencies.types-bun.policy',
