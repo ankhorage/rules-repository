@@ -5,9 +5,6 @@ import { REPOSITORY_RULE_IDS } from '../../../../constants/repositoryRuleIds.js'
 import type { RepositoryRuleContext } from '../../../../types/repository.js';
 import { repositoryRuleSupport } from '../../utils/repositoryRuleSupport.js';
 
-const BUN_TYPES_COMPATIBLE_RANGE = /^\^1\.4\.(0|[1-9]\d*)$/u;
-const BUN_TYPES_MINIMUM_PATCH = 2;
-
 /*** Create canonical Bun runtime and workflow rules. */
 export function createRuntimeRules(): readonly Rule<RepositoryRuleContext>[] {
   return [
@@ -76,7 +73,7 @@ function packageManagerExactRule(): Rule<RepositoryRuleContext> {
   );
 }
 
-/*** Require an @types/bun caret range compatible with the managed Bun 1.4 policy. */
+/*** Require the exact @types/bun range owned by the managed Bun policy. */
 function bunTypesRule(): Rule<RepositoryRuleContext> {
   return repositoryRuleSupport.createRule(
     REPOSITORY_RULE_IDS.bunTypes,
@@ -88,7 +85,7 @@ function bunTypesRule(): Rule<RepositoryRuleContext> {
         : [
             repositoryRuleSupport.finding(
               REPOSITORY_RULE_IDS.bunTypes,
-              '@types/bun must use a compatible Bun 1.4 caret range.',
+              '@types/bun must use the canonical managed Bun range.',
               'package.json',
               { actual: dependency?.value ?? '' },
             ),
@@ -97,10 +94,9 @@ function bunTypesRule(): Rule<RepositoryRuleContext> {
   );
 }
 
-/*** Match canonical SemVer Bun 1.4 caret declarations without accepting another runtime line. */
+/*** Match the one canonical @types/bun range for the selected runtime baseline. */
 function isCompatibleBunTypesRange(range: string | undefined): boolean {
-  const match = range?.match(BUN_TYPES_COMPATIBLE_RANGE);
-  return match !== undefined && match !== null && Number(match[1]) >= BUN_TYPES_MINIMUM_PATCH;
+  return range === REPOSITORY_RULE_METADATA.runtime.bun.typesRange;
 }
 
 /*** Require canonical Bun versions in managed CI and release workflows. */
