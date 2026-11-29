@@ -1,5 +1,11 @@
 # @ankhorage/rules-repository
 
+## 0.6.2
+
+### Patch Changes
+
+- 2415459: Set the canonical managed Bun runtime policy to 1.4.5.
+
 ## 0.6.1
 
 ### Patch Changes

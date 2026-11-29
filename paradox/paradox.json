@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.1",
+      "value": "v0.6.2",
       "color": "cb3837"
     },
     {
@@ -1453,7 +1453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 12,
+        "line": 9,
         "column": 1
       }
     },
@@ -1464,7 +1464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 23,
+        "line": 20,
         "column": 1
       }
     },
@@ -1475,7 +1475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 42,
+        "line": 39,
         "column": 1
       }
     },
@@ -1486,29 +1486,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 61,
+        "line": 58,
         "column": 1
       }
     },
     {
       "name": "bunTypesRule",
-      "description": "Require an @types/bun caret range compatible with the managed Bun 1.4 policy.",
+      "description": "Require the exact @types/bun range owned by the managed Bun policy.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 80,
+        "line": 77,
         "column": 1
       }
     },
     {
       "name": "isCompatibleBunTypesRange",
-      "description": "Match canonical SemVer Bun 1.4 caret declarations without accepting another runtime line.",
+      "description": "Match the one canonical @types/bun range for the selected runtime baseline.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 101,
+        "line": 98,
         "column": 1
       }
     },
@@ -1519,7 +1519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/evaluation/domain/rules/createRuntimeRules.ts",
-        "line": 107,
+        "line": 103,
         "column": 1
       }
     },
@@ -2152,7 +2152,7 @@
     },
     {
       "name": "assertCompatibleBunTypes",
-      "description": "Verify the current and predecessor Bun type ranges remain semver-compatible.",
+      "description": "Verify the exact canonical Bun types range remains compatible.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -2163,7 +2163,7 @@
     },
     {
       "name": "assertUnsupportedBunTypes",
-      "description": "Verify noncanonical, incompatible, obsolete, and non-caret ranges remain invalid.",
+      "description": "Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid.",
       "see": [],
       "security": [],
       "sourceLocation": {

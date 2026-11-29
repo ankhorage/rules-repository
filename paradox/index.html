@@ -1757,37 +1757,37 @@
       <h2>src/features/evaluation/domain/rules/createRuntimeRules.ts</h2>
       <article class="item" data-search="createRuntimeRules src/features/evaluation/domain/rules/createRuntimeRules.ts Create canonical Bun runtime and workflow rules.">
     <h3>createRuntimeRules</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:12:1</code></p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:9:1</code></p>
     <p>Create canonical Bun runtime and workflow rules.</p>
     
   </article><article class="item" data-search="packageManagerRequiredRule src/features/evaluation/domain/rules/createRuntimeRules.ts Require a packageManager declaration.">
     <h3>packageManagerRequiredRule</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:23:1</code></p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:20:1</code></p>
     <p>Require a packageManager declaration.</p>
     
   </article><article class="item" data-search="packageManagerBunRule src/features/evaluation/domain/rules/createRuntimeRules.ts Require Bun as the declared package manager.">
     <h3>packageManagerBunRule</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:42:1</code></p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:39:1</code></p>
     <p>Require Bun as the declared package manager.</p>
     
   </article><article class="item" data-search="packageManagerExactRule src/features/evaluation/domain/rules/createRuntimeRules.ts Require the exact canonical Bun runtime version.">
     <h3>packageManagerExactRule</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:61:1</code></p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:58:1</code></p>
     <p>Require the exact canonical Bun runtime version.</p>
     
-  </article><article class="item" data-search="bunTypesRule src/features/evaluation/domain/rules/createRuntimeRules.ts Require an @types/bun caret range compatible with the managed Bun 1.4 policy.">
+  </article><article class="item" data-search="bunTypesRule src/features/evaluation/domain/rules/createRuntimeRules.ts Require the exact @types/bun range owned by the managed Bun policy.">
     <h3>bunTypesRule</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:80:1</code></p>
-    <p>Require an @types/bun caret range compatible with the managed Bun 1.4 policy.</p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:77:1</code></p>
+    <p>Require the exact @types/bun range owned by the managed Bun policy.</p>
     
-  </article><article class="item" data-search="isCompatibleBunTypesRange src/features/evaluation/domain/rules/createRuntimeRules.ts Match canonical SemVer Bun 1.4 caret declarations without accepting another runtime line.">
+  </article><article class="item" data-search="isCompatibleBunTypesRange src/features/evaluation/domain/rules/createRuntimeRules.ts Match the one canonical @types/bun range for the selected runtime baseline.">
     <h3>isCompatibleBunTypesRange</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:101:1</code></p>
-    <p>Match canonical SemVer Bun 1.4 caret declarations without accepting another runtime line.</p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:98:1</code></p>
+    <p>Match the one canonical @types/bun range for the selected runtime baseline.</p>
     
   </article><article class="item" data-search="workflowBunRules src/features/evaluation/domain/rules/createRuntimeRules.ts Require canonical Bun versions in managed CI and release workflows.">
     <h3>workflowBunRules</h3>
-    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:107:1</code></p>
+    <p class="muted"><code>src/features/evaluation/domain/rules/createRuntimeRules.ts:103:1</code></p>
     <p>Require canonical Bun versions in managed CI and release workflows.</p>
     
   </article>
@@ -2132,15 +2132,15 @@ selects them through its separately approved enforcement policy.</p>
   </section><section id="view-src-index-test-ts" class="view" data-view="src/index.test.ts" hidden>
     <section class="panel">
       <h2>src/index.test.ts</h2>
-      <article class="item" data-search="assertCompatibleBunTypes src/index.test.ts Verify the current and predecessor Bun type ranges remain semver-compatible.">
+      <article class="item" data-search="assertCompatibleBunTypes src/index.test.ts Verify the exact canonical Bun types range remains compatible.">
     <h3>assertCompatibleBunTypes</h3>
     <p class="muted"><code>src/index.test.ts:63:1</code></p>
-    <p>Verify the current and predecessor Bun type ranges remain semver-compatible.</p>
+    <p>Verify the exact canonical Bun types range remains compatible.</p>
     
-  </article><article class="item" data-search="assertUnsupportedBunTypes src/index.test.ts Verify noncanonical, incompatible, obsolete, and non-caret ranges remain invalid.">
+  </article><article class="item" data-search="assertUnsupportedBunTypes src/index.test.ts Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid.">
     <h3>assertUnsupportedBunTypes</h3>
     <p class="muted"><code>src/index.test.ts:73:1</code></p>
-    <p>Verify noncanonical, incompatible, obsolete, and non-caret ranges remain invalid.</p>
+    <p>Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid.</p>
     
   </article><article class="item" data-search="assertAtlasAuditContract src/index.test.ts Verify that generated consumers receive only the canonical Atlas audit metadata.">
     <h3>assertAtlasAuditContract</h3>
