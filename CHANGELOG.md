@@ -1,5 +1,11 @@
 # @ankhorage/rules-repository
 
+## 0.7.0
+
+### Minor Changes
+
+- 2409192: Accept the `compilation` and `sourceCompiler` build target members of the published Contracts 28.7.0 in canonical repository metadata validation.
+
 ## 0.6.2
 
 ### Patch Changes

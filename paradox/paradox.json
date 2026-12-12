@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.2",
+      "value": "v0.7.0",
       "color": "cb3837"
     },
     {
@@ -1750,7 +1750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 34,
+        "line": 38,
         "column": 1
       }
     },
@@ -1761,7 +1761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 60,
+        "line": 64,
         "column": 1
       }
     },
@@ -1772,7 +1772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 92,
+        "line": 96,
         "column": 1
       }
     },
@@ -1783,7 +1783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 139,
+        "line": 147,
         "column": 1
       }
     },
@@ -1794,7 +1794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 153,
+        "line": 169,
         "column": 1
       }
     },
@@ -1805,7 +1805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 164,
+        "line": 180,
         "column": 1
       }
     },
@@ -1816,7 +1816,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 205,
+        "line": 221,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeCompilation",
+      "description": "Decode the optional closed compilation profile vocabulary of one build target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
+        "line": 248,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeSourceCompiler",
+      "description": "Decode an optional repository-relative source compiler configuration reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
+        "line": 263,
         "column": 1
       }
     },
@@ -1827,7 +1849,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 232,
+        "line": 290,
         "column": 1
       }
     },
@@ -1838,7 +1860,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts",
-        "line": 244,
+        "line": 302,
         "column": 1
       }
     },
@@ -2366,7 +2388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/repositoryMetadataBuildDecoder.test.ts",
-        "line": 63,
+        "line": 111,
         "column": 1
       }
     },
@@ -3646,6 +3668,18 @@
       },
       {
         "fromSymbol": "decodeTargetDetails",
+        "toSymbol": "decodeCompilation",
+        "callExpression": "decodeCompilation",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeTargetDetails",
+        "toSymbol": "decodeSourceCompiler",
+        "callExpression": "decodeSourceCompiler",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeTargetDetails",
         "toSymbol": "decodeSources",
         "callExpression": "decodeSources",
         "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
@@ -3712,6 +3746,36 @@
       },
       {
         "fromSymbol": "decodeBuilder",
+        "toSymbol": "unexpectedProperties",
+        "callExpression": "repositoryMetadataDecoderSupport.unexpectedProperties",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeCompilation",
+        "toSymbol": "failed",
+        "callExpression": "repositoryMetadataDecoderSupport.failed",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeSourceCompiler",
+        "toSymbol": "isJsonObject",
+        "callExpression": "repositoryMetadataDecoderSupport.isJsonObject",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeSourceCompiler",
+        "toSymbol": "failed",
+        "callExpression": "repositoryMetadataDecoderSupport.failed",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeSourceCompiler",
+        "toSymbol": "requiredString",
+        "callExpression": "requiredString",
+        "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
+      },
+      {
+        "fromSymbol": "decodeSourceCompiler",
         "toSymbol": "unexpectedProperties",
         "callExpression": "repositoryMetadataDecoderSupport.unexpectedProperties",
         "sourcePath": "src/features/metadata/domain/repositoryMetadataBuildDecoder.ts"
