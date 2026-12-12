@@ -2,6 +2,8 @@ import type {
   RepositoryMetadataBuild,
   RepositoryMetadataBuildTarget,
   RepositoryMetadataBuildTargetBuilder,
+  RepositoryMetadataBuildTargetCompilation,
+  RepositoryMetadataBuildTargetSourceCompiler,
   RepositoryMetadataBuildTargetSources,
 } from '@ankhorage/contracts/metadata';
 
@@ -14,11 +16,13 @@ import {
 const BUILD_PROPERTIES = new Set(['targets']);
 const TARGET_PROPERTIES = new Set([
   'builder',
+  'compilation',
   'entry',
   'framework',
   'language',
   'outDir',
   'platforms',
+  'sourceCompiler',
   'sources',
 ]);
 
@@ -103,7 +107,7 @@ function decodeTarget(
   }
   const { value } = property;
   const fields = decodeTargetFields(value, path);
-  const { builder, sources } = decodeTargetDetails(value, path);
+  const { builder, compilation, sourceCompiler, sources } = decodeTargetDetails(value, path);
   const diagnostics = [
     ...repositoryMetadataDecoderSupport.unexpectedProperties(value, TARGET_PROPERTIES, path),
     ...fields.entry.diagnostics,
@@ -113,6 +117,8 @@ function decodeTarget(
     ...fields.platforms.diagnostics,
     ...sources.diagnostics,
     ...builder.diagnostics,
+    ...compilation.diagnostics,
+    ...sourceCompiler.diagnostics,
   ];
   return diagnostics.length > 0 ||
     fields.entry.value === undefined ||
@@ -125,11 +131,13 @@ function decodeTarget(
         diagnostics: [],
         value: {
           ...(builder.value === undefined ? {} : { builder: builder.value }),
+          ...(compilation.value === undefined ? {} : { compilation: compilation.value }),
           entry: fields.entry.value,
           framework: fields.framework.value,
           language: fields.language.value,
           outDir: fields.outDir.value,
           platforms: fields.platforms.value,
+          ...(sourceCompiler.value === undefined ? {} : { sourceCompiler: sourceCompiler.value }),
           ...(sources.value === undefined ? {} : { sources: sources.value }),
         },
       };
@@ -140,6 +148,14 @@ function decodeTargetDetails(value: object, path: string) {
   return {
     builder: decodeBuilder(
       repositoryMetadataDecoderSupport.readOwnProperty(value, 'builder'),
+      path,
+    ),
+    compilation: decodeCompilation(
+      repositoryMetadataDecoderSupport.readOwnProperty(value, 'compilation'),
+      path,
+    ),
+    sourceCompiler: decodeSourceCompiler(
+      repositoryMetadataDecoderSupport.readOwnProperty(value, 'sourceCompiler'),
       path,
     ),
     sources: decodeSources(
@@ -226,6 +242,48 @@ function decodeBuilder(
   return diagnostics.length > 0 || script.value === undefined
     ? { diagnostics, value: undefined }
     : { diagnostics: [], value: { script: script.value } };
+}
+
+/*** Decode the optional closed compilation profile vocabulary of one build target. */
+function decodeCompilation(
+  property: JsonProperty,
+  targetPath: string,
+): DecodedValue<RepositoryMetadataBuildTargetCompilation> {
+  if (!property.exists) return { diagnostics: [], value: undefined };
+  return property.value === 'emit' || property.value === 'source'
+    ? { diagnostics: [], value: property.value }
+    : repositoryMetadataDecoderSupport.failed(
+        targetPath + '/compilation',
+        'invalid-value',
+        'compilation must be "emit" or "source".',
+      );
+}
+
+/*** Decode an optional repository-relative source compiler configuration reference. */
+function decodeSourceCompiler(
+  property: JsonProperty,
+  targetPath: string,
+): DecodedValue<RepositoryMetadataBuildTargetSourceCompiler> {
+  if (!property.exists) return { diagnostics: [], value: undefined };
+  const path = targetPath + '/sourceCompiler';
+  if (!repositoryMetadataDecoderSupport.isJsonObject(property.value))
+    return repositoryMetadataDecoderSupport.failed(
+      path,
+      'expected-object',
+      'sourceCompiler must be an object.',
+    );
+  const config = requiredString(property.value, 'config', path);
+  const diagnostics = [
+    ...repositoryMetadataDecoderSupport.unexpectedProperties(
+      property.value,
+      new Set(['config']),
+      path,
+    ),
+    ...config.diagnostics,
+  ];
+  return diagnostics.length > 0 || config.value === undefined
+    ? { diagnostics, value: undefined }
+    : { diagnostics: [], value: { config: config.value } };
 }
 
 /*** Decode one required text property. */

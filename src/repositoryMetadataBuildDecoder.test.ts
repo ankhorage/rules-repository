@@ -31,6 +31,54 @@ test('decodes independently declared native and web build targets', () => {
   expect(decodeRepositoryMetadata(document)).toEqual({ document, ok: true });
 });
 
+test('decodes source compilation with a repository-owned source compiler reference', () => {
+  const document = {
+    ...metadata(),
+    build: {
+      targets: {
+        web: {
+          builder: { script: 'build:web' },
+          compilation: 'source' as const,
+          entry: './web',
+          framework: 'react',
+          language: 'typescript',
+          outDir: 'web-dist',
+          platforms: ['web'],
+          sourceCompiler: { config: 'tsconfig.source.web.json' },
+          sources: { entries: ['src/web.ts'] },
+        },
+      },
+    },
+  };
+  expect(decodeRepositoryMetadata(document)).toEqual({ document, ok: true });
+});
+
+test('rejects invalid compilation and malformed source compiler references', () => {
+  const target = {
+    entry: './web',
+    framework: 'react',
+    language: 'typescript',
+    outDir: 'web-dist',
+    platforms: ['web'],
+  };
+  const result = decodeRepositoryMetadata({
+    ...metadata(),
+    build: {
+      targets: {
+        a: { ...target, compilation: 'watch' },
+        b: { ...target, sourceCompiler: { config: 'x.json', extra: true } },
+        c: { ...target, sourceCompiler: {} },
+      },
+    },
+  });
+  expect(result.ok).toBe(false);
+  expect(result.ok ? [] : result.diagnostics.map((entry) => entry.path)).toEqual([
+    '#/build/targets/a/compilation',
+    '#/build/targets/b/sourceCompiler/extra',
+    '#/build/targets/c/sourceCompiler/config',
+  ]);
+});
+
 test('rejects unsupported build target members', () => {
   expect(
     decodeRepositoryMetadata({
