@@ -47,8 +47,9 @@ export const REPOSITORY_RULE_IDS = {
   repoReadme: 'repo.readme.required',
   repoWorkflows: 'repo.workflows.required',
   scriptBuild: 'package.scripts.build.required',
-  scriptChangeset: 'package.scripts.changeset.required',
-  scriptChangesetStatus: 'package.scripts.changeset-status.required',
+  scriptDevtoolsChangesetCreate: 'package.scripts.devtools-changeset-create.required',
+  scriptDevtoolsChangesetStatus: 'package.scripts.devtools-changeset-status.required',
+  scriptDevtoolsChangesetVersion: 'package.scripts.devtools-changeset-version.required',
   scriptDocs: 'package.scripts.docs.required',
   scriptFormat: 'package.scripts.format.required',
   scriptFormatCheck: 'package.scripts.format-check.required',
@@ -57,5 +58,4 @@ export const REPOSITORY_RULE_IDS = {
   scriptLintFix: 'package.scripts.lint-fix.required',
   scriptTest: 'package.scripts.test.required',
   scriptTypecheck: 'package.scripts.typecheck.required',
-  scriptVersionPackages: 'package.scripts.version-packages.required',
 } as const;
