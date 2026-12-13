@@ -4,12 +4,12 @@ import { evaluateRepository, REPOSITORY_RULE_METADATA } from './index.js';
 import type { RepositoryRuleContext } from './types/repository.js';
 
 describe('repository rules', () => {
-  test('publishes the canonical runtime and tooling contract', () => {
-    const { packageManager, typesRange, version } = REPOSITORY_RULE_METADATA.runtime.bun;
-    expect(packageManager).toBe(`bun@${version}`);
-    expect(typesRange).toMatch(/^\^\d+\.\d+\.\d+$/u);
-    expect(REPOSITORY_RULE_METADATA.runtime.node.major).toBe(24);
-  });
+  test('publishes the canonical runtime and tooling contract', assertRuntimeContract);
+
+  test(
+    'publishes the canonical Devtools Changesets script contract',
+    assertChangesetsScriptContract,
+  );
 
   test('publishes the Atlas cyclic-dependency audit contract', assertAtlasAuditContract);
 
@@ -69,6 +69,14 @@ function assertCompatibleBunTypes(): void {
   }
 }
 
+/*** Verify the published runtime facts remain self-consistent. */
+function assertRuntimeContract(): void {
+  const { packageManager, typesRange, version } = REPOSITORY_RULE_METADATA.runtime.bun;
+  expect(packageManager).toBe(`bun@${version}`);
+  expect(typesRange).toMatch(/^\^\d+\.\d+\.\d+$/u);
+  expect(REPOSITORY_RULE_METADATA.runtime.node.major).toBe(24);
+}
+
 /*** Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid. */
 function assertUnsupportedBunTypes(): void {
   for (const typesRange of ['^1.4.02', '^1.4.1', '^1.4.2', '^1.5.0', '~1.4.5']) {
@@ -91,6 +99,47 @@ function assertAtlasAuditContract(): void {
     toolVersion: '0.14.1',
   });
   expect('pkgvizAudit' in REPOSITORY_RULE_METADATA).toBe(false);
+}
+
+/*** Verify the canonical Changesets delegates and generated workflow commands. */
+function assertChangesetsScriptContract(): void {
+  expect(REPOSITORY_RULE_METADATA.changesets).toEqual({
+    binaryName: 'ankhorage-changeset',
+    ownerPackageScripts: {
+      'devtools:changeset:create': 'bun src/cli/bin/changeset.ts',
+      'devtools:changeset:status': 'bun src/cli/bin/changeset.ts status --since=origin/main',
+      'devtools:changeset:version': 'bun src/cli/bin/changeset.ts version',
+    },
+    packageName: '@changesets/cli',
+    packageScripts: {
+      'devtools:changeset:create': 'ankh devtools changeset create',
+      'devtools:changeset:status': 'ankh devtools changeset status',
+      'devtools:changeset:version': 'ankh devtools changeset version',
+    },
+    workflowCommands: {
+      publish: 'ankh devtools changeset publish',
+      status: 'bun run devtools:changeset:status',
+      version: 'bun run devtools:changeset:version',
+    },
+  });
+  assertRequiredChangesetsScripts();
+}
+
+/*** Verify public packages require every canonical Devtools Changesets script. */
+function assertRequiredChangesetsScripts(): void {
+  const { requiredScripts } = REPOSITORY_RULE_METADATA.publicPackage;
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:changeset:create',
+    ruleId: 'package.scripts.changeset.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:changeset:status',
+    ruleId: 'package.scripts.changeset-status.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:changeset:version',
+    ruleId: 'package.scripts.version-packages.required',
+  });
 }
 
 /*** Verify the generic evaluator fails closed without repository facts. */

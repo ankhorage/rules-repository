@@ -8,20 +8,20 @@ export const REPOSITORY_RULE_METADATA = {
   changesets: {
     binaryName: 'ankhorage-changeset',
     ownerPackageScripts: {
-      changeset: 'bun src/cli/bin/changeset.ts',
-      'changeset:status': 'bun src/cli/bin/changeset.ts status --since=origin/main',
-      'version-packages': 'bun src/cli/bin/changeset.ts version',
+      'devtools:changeset:create': 'bun src/cli/bin/changeset.ts',
+      'devtools:changeset:status': 'bun src/cli/bin/changeset.ts status --since=origin/main',
+      'devtools:changeset:version': 'bun src/cli/bin/changeset.ts version',
     },
     packageName: '@changesets/cli',
     packageScripts: {
-      changeset: 'ankhorage-changeset',
-      'changeset:status': 'ankhorage-changeset status --since=origin/main',
-      'version-packages': 'ankhorage-changeset version',
+      'devtools:changeset:create': 'ankh devtools changeset create',
+      'devtools:changeset:status': 'ankh devtools changeset status',
+      'devtools:changeset:version': 'ankh devtools changeset version',
     },
     workflowCommands: {
-      publish: 'bun run changeset -- publish',
-      status: 'bun run changeset:status',
-      version: 'bun run version-packages',
+      publish: 'ankh devtools changeset publish',
+      status: 'bun run devtools:changeset:status',
+      version: 'bun run devtools:changeset:version',
     },
   },
   cli: {
@@ -102,9 +102,9 @@ export const REPOSITORY_RULE_METADATA = {
       { name: 'test', ruleId: rules.scriptTest },
       { name: 'knip:check', ruleId: rules.scriptKnip },
       { name: 'docs', ruleId: rules.scriptDocs },
-      { name: 'changeset', ruleId: rules.scriptChangeset },
-      { name: 'changeset:status', ruleId: rules.scriptChangesetStatus },
-      { name: 'version-packages', ruleId: rules.scriptVersionPackages },
+      { name: 'devtools:changeset:create', ruleId: rules.scriptChangeset },
+      { name: 'devtools:changeset:status', ruleId: rules.scriptChangesetStatus },
+      { name: 'devtools:changeset:version', ruleId: rules.scriptVersionPackages },
     ],
   },
   runtime: {
