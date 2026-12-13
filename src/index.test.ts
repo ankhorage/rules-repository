@@ -156,11 +156,11 @@ function assertRequiredScriptContract(): void {
     ruleId: 'package.scripts.lint-fix.required',
   });
   expect(requiredScripts).toContainEqual({
-    name: 'devtools:format:check',
+    name: 'devtools:format:apply',
     ruleId: 'package.scripts.format.required',
   });
   expect(requiredScripts).toContainEqual({
-    name: 'devtools:format:apply',
+    name: 'devtools:format:check',
     ruleId: 'package.scripts.format-check.required',
   });
   expect(requiredScripts).toContainEqual({
