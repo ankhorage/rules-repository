@@ -117,7 +117,7 @@ function assertChangesetsScriptContract(): void {
       'devtools:changeset:version': 'ankh devtools changeset version',
     },
     workflowCommands: {
-      publish: 'bun run devtools:changeset:create -- publish',
+      publish: 'ankh devtools changeset publish',
       status: 'bun run devtools:changeset:status',
       version: 'bun run devtools:changeset:version',
     },
@@ -130,15 +130,15 @@ function assertRequiredChangesetsScripts(): void {
   const { requiredScripts } = REPOSITORY_RULE_METADATA.publicPackage;
   expect(requiredScripts).toContainEqual({
     name: 'devtools:changeset:create',
-    ruleId: 'package.scripts.devtools-changeset-create.required',
+    ruleId: 'package.scripts.changeset.required',
   });
   expect(requiredScripts).toContainEqual({
     name: 'devtools:changeset:status',
-    ruleId: 'package.scripts.devtools-changeset-status.required',
+    ruleId: 'package.scripts.changeset-status.required',
   });
   expect(requiredScripts).toContainEqual({
     name: 'devtools:changeset:version',
-    ruleId: 'package.scripts.devtools-changeset-version.required',
+    ruleId: 'package.scripts.version-packages.required',
   });
 }
 

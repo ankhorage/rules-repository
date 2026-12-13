@@ -19,7 +19,7 @@ export const REPOSITORY_RULE_METADATA = {
       'devtools:changeset:version': 'ankh devtools changeset version',
     },
     workflowCommands: {
-      publish: 'bun run devtools:changeset:create -- publish',
+      publish: 'ankh devtools changeset publish',
       status: 'bun run devtools:changeset:status',
       version: 'bun run devtools:changeset:version',
     },
@@ -102,9 +102,9 @@ export const REPOSITORY_RULE_METADATA = {
       { name: 'test', ruleId: rules.scriptTest },
       { name: 'knip:check', ruleId: rules.scriptKnip },
       { name: 'docs', ruleId: rules.scriptDocs },
-      { name: 'devtools:changeset:create', ruleId: rules.scriptDevtoolsChangesetCreate },
-      { name: 'devtools:changeset:status', ruleId: rules.scriptDevtoolsChangesetStatus },
-      { name: 'devtools:changeset:version', ruleId: rules.scriptDevtoolsChangesetVersion },
+      { name: 'devtools:changeset:create', ruleId: rules.scriptChangeset },
+      { name: 'devtools:changeset:status', ruleId: rules.scriptChangesetStatus },
+      { name: 'devtools:changeset:version', ruleId: rules.scriptVersionPackages },
     ],
   },
   runtime: {
