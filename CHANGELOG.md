@@ -1,5 +1,11 @@
 # @ankhorage/rules-repository
 
+## 0.8.0
+
+### Minor Changes
+
+- c5abaef: feat(rules): require canonical Devtools Changesets scripts
+
 ## 0.7.0
 
 ### Minor Changes

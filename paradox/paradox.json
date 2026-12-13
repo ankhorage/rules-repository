@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.7.0",
+      "value": "v0.8.0",
       "color": "cb3837"
     },
     {
@@ -2184,13 +2184,24 @@
       }
     },
     {
+      "name": "assertRuntimeContract",
+      "description": "Verify the published runtime facts remain self-consistent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
       "name": "assertUnsupportedBunTypes",
       "description": "Verify noncanonical, obsolete, incompatible, and non-caret ranges remain invalid.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 73,
+        "line": 81,
         "column": 1
       }
     },
@@ -2201,7 +2212,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 83,
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertChangesetsScriptContract",
+      "description": "Verify the canonical Changesets delegates and generated workflow commands.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertRequiredChangesetsScripts",
+      "description": "Verify public packages require every canonical Devtools Changesets script.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 129,
         "column": 1
       }
     },
@@ -2212,7 +2245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 97,
+        "line": 146,
         "column": 1
       }
     },
@@ -2223,7 +2256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 106,
+        "line": 155,
         "column": 1
       }
     },
@@ -2234,7 +2267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 129,
+        "line": 178,
         "column": 1
       }
     },
@@ -2245,7 +2278,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 143,
+        "line": 192,
         "column": 1
       }
     },
@@ -2256,7 +2289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 158,
+        "line": 207,
         "column": 1
       }
     },
@@ -2267,7 +2300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 177,
+        "line": 226,
         "column": 1
       }
     },
@@ -2930,12 +2963,6 @@
       },
       {
         "fromSymbol": "src/index.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
         "toSymbol": "evaluateRepository",
         "callExpression": "evaluateRepository",
         "sourcePath": "src/index.test.ts"
@@ -2944,6 +2971,12 @@
         "fromSymbol": "src/index.test.ts",
         "toSymbol": "createCanonicalContext",
         "callExpression": "createCanonicalContext",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
       },
       {
@@ -2960,6 +2993,12 @@
       },
       {
         "fromSymbol": "assertCompatibleBunTypes",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "assertRuntimeContract",
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
@@ -2984,6 +3023,24 @@
       },
       {
         "fromSymbol": "assertAtlasAuditContract",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "assertChangesetsScriptContract",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "assertChangesetsScriptContract",
+        "toSymbol": "assertRequiredChangesetsScripts",
+        "callExpression": "assertRequiredChangesetsScripts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "assertRequiredChangesetsScripts",
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
