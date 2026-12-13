@@ -11,6 +11,8 @@ describe('repository rules', () => {
     assertChangesetsScriptContract,
   );
 
+  test('publishes the canonical Devtools required-script contract', assertRequiredScriptContract);
+
   test('publishes the Atlas cyclic-dependency audit contract', assertAtlasAuditContract);
 
   test('accepts a canonical public package repository', () => {
@@ -139,6 +141,31 @@ function assertRequiredChangesetsScripts(): void {
   expect(requiredScripts).toContainEqual({
     name: 'devtools:changeset:version',
     ruleId: 'package.scripts.version-packages.required',
+  });
+}
+
+/*** Verify renamed Devtools scripts retain their established rule identities. */
+function assertRequiredScriptContract(): void {
+  const { requiredScripts } = REPOSITORY_RULE_METADATA.publicPackage;
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:lint:check',
+    ruleId: 'package.scripts.lint.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:lint:apply',
+    ruleId: 'package.scripts.lint-fix.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:format:check',
+    ruleId: 'package.scripts.format.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:format:apply',
+    ruleId: 'package.scripts.format-check.required',
+  });
+  expect(requiredScripts).toContainEqual({
+    name: 'devtools:knip:check',
+    ruleId: 'package.scripts.knip.required',
   });
 }
 
