@@ -1,5 +1,11 @@
 # @ankhorage/rules-repository
 
+## 0.9.0
+
+### Minor Changes
+
+- d1823ef: Rename the canonical required lint, format, and Knip package-script metadata to the Devtools namespace.
+
 ## 0.8.0
 
 ### Minor Changes

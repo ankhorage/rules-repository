@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.0",
+      "value": "v0.9.0",
       "color": "cb3837"
     },
     {
@@ -2179,7 +2179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 63,
+        "line": 65,
         "column": 1
       }
     },
@@ -2190,7 +2190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 73,
+        "line": 75,
         "column": 1
       }
     },
@@ -2201,7 +2201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 81,
+        "line": 83,
         "column": 1
       }
     },
@@ -2212,7 +2212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -2223,7 +2223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 105,
+        "line": 107,
         "column": 1
       }
     },
@@ -2234,7 +2234,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 129,
+        "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertRequiredScriptContract",
+      "description": "Verify renamed Devtools scripts retain their established rule identities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 148,
         "column": 1
       }
     },
@@ -2245,7 +2256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 146,
+        "line": 173,
         "column": 1
       }
     },
@@ -2256,7 +2267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 155,
+        "line": 182,
         "column": 1
       }
     },
@@ -2267,7 +2278,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 178,
+        "line": 205,
         "column": 1
       }
     },
@@ -2278,7 +2289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 192,
+        "line": 219,
         "column": 1
       }
     },
@@ -2289,7 +2300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 207,
+        "line": 234,
         "column": 1
       }
     },
@@ -2300,7 +2311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 226,
+        "line": 253,
         "column": 1
       }
     },
@@ -3041,6 +3052,12 @@
       },
       {
         "fromSymbol": "assertRequiredChangesetsScripts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "assertRequiredScriptContract",
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
